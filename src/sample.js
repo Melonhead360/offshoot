@@ -8,7 +8,7 @@ const DAY1 = [
   P('Moynihan Train Hall', 40.7523, -73.9967, 'Station', 'New York, NY', { mode: 'walk', route: 0 }),
   P('High Line', 40.748, -74.0048, 'Park', 'New York, NY', { mode: 'walk', route: 0 }),
   P('Chelsea Market', 40.7424, -74.006, 'Market', 'New York, NY', { mode: 'taxi', route: 0 }),
-  P('Times Square', 40.758, -73.9855, 'Attraction', 'New York, NY', { mode: 'walk', route: 0 }),
+  P('Times Square', 40.758, -73.9855, 'Attraction', 'New York, NY', { mode: 'transit', route: 0 }),
 ];
 const DAY2 = [
   P('Central Park', 40.7829, -73.9654, 'Park', 'New York, NY', { mode: 'walk', route: 0 }),

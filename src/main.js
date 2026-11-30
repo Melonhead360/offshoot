@@ -222,9 +222,9 @@ function heroDiagram() {
       <g class="st" style="--c:var(--branch-2)"><circle cx="200" cy="120" r="9"/><circle cx="250" cy="120" r="9"/><circle cx="400" cy="120" r="11"/></g>
       <g class="st" style="--c:var(--branch-3)"><circle cx="400" cy="50" r="11"/></g>
       <g class="st" style="--c:var(--branch-4)"><circle cx="400" cy="245" r="9"/></g>
-      <text x="392" y="188" text-anchor="end">Main plan</text>
-      <text x="392" y="108" text-anchor="end">Beach instead</text>
-      <text x="392" y="38" text-anchor="end">Cheaper hotel</text>
+      <text x="380" y="184" text-anchor="end">Main plan</text>
+      <text x="380" y="104" text-anchor="end">Beach instead</text>
+      <text x="380" y="34" text-anchor="end">Cheaper hotel</text>
     </svg>
   </figure>`;
 }
@@ -597,6 +597,7 @@ function renderMapTools() {
   const others = S.branches.filter((b) => b.id !== cur.id);
   $('#mapTools').innerHTML = `
     <span class="map-legend"><span class="dot" style="--c:${esc(cur.color)}"></span>${esc(cur.name)}</span>
+    ${S.overlayId && branch(S.overlayId) && S.overlayId !== cur.id ? `<span class="map-legend map-legend-ghost"><span class="dot" style="--c:${esc(branch(S.overlayId).color)}"></span>${esc(branch(S.overlayId).name)}</span>` : ''}
     ${
       others.length
         ? `<label class="map-overlay">Compare with
@@ -672,6 +673,7 @@ function onChange(e) {
   const el = e.target;
   if (el.dataset.act === 'overlay') {
     S.overlayId = el.value;
+    renderMapTools();
     scheduleMap();
   }
   if (el.dataset.act === 'cmpA') {

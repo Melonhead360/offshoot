@@ -46,16 +46,29 @@ export const isArea = (osmValue) => AREA_TYPES.has(osmValue);
 // ---------------------------------------------------------------------------
 // Search
 
+const US_STATES = {
+  Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO', Connecticut: 'CT',
+  Delaware: 'DE', 'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL',
+  Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA', Maine: 'ME', Maryland: 'MD',
+  Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN', Mississippi: 'MS', Missouri: 'MO', Montana: 'MT',
+  Nebraska: 'NE', Nevada: 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY',
+  'North Carolina': 'NC', 'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR', Pennsylvania: 'PA',
+  'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT',
+  Vermont: 'VT', Virginia: 'VA', Washington: 'WA', 'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY',
+};
+const stateShort = (state, cc) => (cc === 'US' && US_STATES[state]) || state;
+
 function photonToPlace(f) {
   const p = f.properties || {};
   const [lon, lat] = f.geometry.coordinates;
   let name = p.name;
   if (!name) name = [p.housenumber, p.street].filter(Boolean).join(' ') || p.city || 'Unnamed place';
-  const locality = [p.city && p.city !== name ? p.city : null, p.state, p.countrycode === 'US' ? null : p.country]
+  const st = stateShort(p.state, p.countrycode);
+  const locality = [p.city && p.city !== name ? p.city : null, st, p.countrycode === 'US' ? null : p.country]
     .filter(Boolean)
     .join(', ');
   const street = [p.housenumber, p.street].filter(Boolean).join(' ');
-  const address = [street, p.city, p.state, p.postcode].filter(Boolean).join(', ');
+  const address = [street, p.city, st, p.postcode].filter(Boolean).join(', ');
   return {
     name,
     lat,
@@ -75,14 +88,15 @@ export async function searchPlaces(query, near) {
   if (near) {
     params.set('lat', near.lat.toFixed(4));
     params.set('lon', near.lon.toFixed(4));
-    params.set('location_bias_scale', '0.4');
+    params.set('location_bias_scale', '0.2');
+    params.set('zoom', '11');
   }
   try {
     const res = await fetch(`https://photon.komoot.io/api/?${params}`);
     if (!res.ok) throw new Error('photon ' + res.status);
     const data = await res.json();
     const seen = new Set();
-    return (data.features || [])
+    const list = (data.features || [])
       .map(photonToPlace)
       .filter((p) => {
         const k = p.osmId || `${p.name}|${p.lat.toFixed(3)}`;
@@ -90,6 +104,11 @@ export async function searchPlaces(query, near) {
         seen.add(k);
         return true;
       });
+    if (!near) return list;
+    // Keep Photon's order, but put places near the trip ahead of far-away matches
+    // (cities and regions are allowed to be far, since people add new destinations).
+    const far = (p) => !isArea(p.osmValue) && haversine(near, p) > 400000;
+    return [...list.filter((p) => !far(p)), ...list.filter(far)];
   } catch (e) {
     // Fallback: Nominatim
     const np = new URLSearchParams({ q, format: 'jsonv2', limit: '8', addressdetails: '1' });
@@ -129,7 +148,7 @@ const norm = (s) =>
 
 const GENERIC_EXTRA = ['district', 'historic', 'list', 'line', 'history', 'area', 'complex', 'metropolitan', 'county', 'township', 'neighborhood', 'station', 'airport', 'bridge', 'tunnel', 'route'];
 
-function nameScore(name, title) {
+export function nameScore(name, title) {
   const n = norm(name);
   const t = norm(title.split(',')[0]);
   if (!n || !t) return 0;
@@ -140,10 +159,11 @@ function nameScore(name, title) {
   let score = hit / nt.length;
   const tExtra = tt.size - hit;
   score -= Math.min(0.3, tExtra * 0.08);
+  if (n.length >= 4 && (' ' + t + ' ').includes(' ' + n + ' ')) score = Math.max(score, 0.9);
+  else if (t.length >= 4 && (' ' + n + ' ').includes(' ' + t + ' ')) score = Math.max(score, 0.6);
   // Articles about the area around a place, or lists and lines, are not the place itself.
   const nset = new Set(nt);
   for (const w of GENERIC_EXTRA) if (tt.has(w) && !nset.has(w)) score -= 0.25;
-  if ((t.includes(n) || n.includes(t)) && Math.min(n.length, t.length) >= 4) score = Math.max(score, 0.8);
   return score;
 }
 
@@ -280,7 +300,7 @@ export async function getRoute(a, b, modeId) {
   if (routeCache.has(key)) return routeCache.get(key);
   const p = (async () => {
     const coords = `${a.lon},${a.lat};${b.lon},${b.lat}`;
-    const q = 'overview=full&geometries=geojson&alternatives=3';
+    const q = 'overview=full&geometries=geojson&alternatives=3&steps=true';
     const urls = [`https://routing.openstreetmap.de/routed-${mode.road}/route/v1/driving/${coords}?${q}`];
     if (mode.road === 'car') urls.push(`https://router.project-osrm.org/route/v1/driving/${coords}?${q}`);
     for (const url of urls) {
