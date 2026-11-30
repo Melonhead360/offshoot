@@ -184,6 +184,8 @@ const WIKI_PROPS = {
   prop: 'pageimages|extracts|coordinates',
   piprop: 'thumbnail',
   pithumbsize: '640',
+  pilimit: '50',
+  colimit: '50',
   exintro: '1',
   explaintext: '1',
   exlimit: '20',
@@ -235,7 +237,7 @@ export async function lookupPlaceInfo(place) {
       if (d > limit) continue;
       score += area ? 0.05 : Math.max(0, 0.15 - d / 20000);
     } else if (!area) {
-      score -= 0.25; // no coordinates on a point of interest: be careful
+      score -= 0.1; // no coordinates on a point of interest: be a little careful
     }
     if (/disambiguation/i.test(p.extract || '') || /may refer to/i.test(p.extract || '')) continue;
     if (score > bestScore) {
