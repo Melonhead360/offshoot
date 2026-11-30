@@ -13,6 +13,24 @@ service cloud.firestore {
       allow list, update, delete: if false;
     }
 
+    // Anonymous usage counts for the market test (no personal info).
+    // Anyone can add one; they can be read for the results page; never edited.
+    match /events/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type', 'visitor', 'page', 'ref', 'meta', 'at'])
+        && request.resource.data.type is string
+        && request.resource.data.type.size() <= 40;
+      allow read: if true;
+      allow update, delete: if false;
+    }
+
+    // Email signups: write-only from the site. Only the project owner reads them in the console.
+    match /signups/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'planning', 'visitor', 'at'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 200;
+      allow read, update, delete: if false;
+    }
+
     // The trip itself lives under a key derived from the trip password.
     // You can only reach it by computing the exact key, and spaces can never
     // be listed, so without the password there is no way in.

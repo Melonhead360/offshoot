@@ -15,6 +15,7 @@ import {
 } from './geo.js';
 import { ensureMap, drawMap, refreshSize, forceFit } from './mapview.js';
 import { seedSample } from './sample.js';
+import { track } from './track.js';
 
 const app = $('#app');
 const wideQuery = window.matchMedia('(min-width: 1100px)');
@@ -107,7 +108,7 @@ function renderHome() {
   const recents = recentTrips();
   app.innerHTML = `
   <div class="home">
-    <header class="home-top"><a class="brand" href="${location.pathname}">${MARK}<span>Offshoot</span></a></header>
+    <header class="home-top"><a class="brand" href="../">${MARK}<span>Offshoot</span></a></header>
     <section class="home-hero">
       <div class="hero-copy">
         <h1 class="h-hero">Plan the trip together. Try every version of it.</h1>
@@ -158,6 +159,7 @@ function renderHome() {
       });
       const saved = savedTrip(r.tripId);
       saveTrip(r.tripId, { ...saved, password });
+      track('trip_created', password ? 'password' : 'open');
       history.pushState({}, '', tripUrl(r.tripId));
       openTrip(r.tripId, savedTrip(r.tripId), { justCreated: true });
     } catch (err) {
@@ -189,6 +191,7 @@ function renderHome() {
         const startDate = next.toISOString().slice(0, 10);
         const r = await createTrip({ tripName: 'NYC weekend (sample)', personName, password: '', startDate });
         await seedSample(r.key, r.me);
+        track('sample_opened', r.tripId);
         m.close();
         history.pushState({}, '', tripUrl(r.tripId));
         openTrip(r.tripId, savedTrip(r.tripId));
@@ -208,6 +211,12 @@ function renderHome() {
       boot();
     })
   );
+
+  track('app_home');
+  if (new URLSearchParams(location.search).get('sample')) {
+    history.replaceState({}, '', location.pathname);
+    $('#sampleBtn').click();
+  }
 }
 
 function heroDiagram() {
@@ -265,6 +274,7 @@ function renderJoin(stub) {
         return;
       }
       saveTrip(stub.id, { ...savedTrip(stub.id), password });
+      track('trip_joined', stub.id);
       openTrip(stub.id, savedTrip(stub.id));
     } catch (err) {
       renderError(err);
@@ -837,6 +847,7 @@ function openAddStop(day) {
         updatedBy: S.me.name,
       });
       m.close();
+      track('stop_added', S.tripId);
       toast(`Added ${place.name}`);
     },
   });
@@ -1137,6 +1148,7 @@ function askBranchName(defaultName, help) {
         });
         done = true;
         m.close();
+        track('branch_created', S.tripId);
         resolve({ ...r, name });
       } catch (err) {
         console.error(err);
@@ -1176,6 +1188,7 @@ function openAlternative(stopId) {
         ...nextBranchMeta(),
       });
       await updateStop(S.key, r.idMap[s.id], { ...placeFields(place), updatedBy: S.me.name });
+      track('branch_created', S.tripId);
       m.close();
       setBranch(r.id);
       toast(`New branch: ${name}`);
@@ -1305,6 +1318,7 @@ async function toggleVote(id) {
   if (!b) return;
   const voted = !!(b.votes || {})[S.me.id];
   await updateBranch(S.key, id, { [`votes.${S.me.id}`]: voted ? deleteField() : S.me.name });
+  if (!voted) track('vote', S.tripId);
 }
 
 async function makeFinal(id) {
@@ -1316,6 +1330,7 @@ async function makeFinal(id) {
   });
   if (!ok) return;
   await updateSpace(S.key, { finalBranchId: id, finalBy: S.me.name });
+  track('final_picked', S.tripId);
   S.branchId = id;
   try {
     localStorage.setItem(`offshoot:v1:branch:${S.tripId}`, id);
@@ -1527,9 +1542,11 @@ function openShare(justCreated) {
       <button class="btn btn-primary" id="copyMsg">Copy invite message</button>
     </div>`);
   m.el.querySelector('#copyLink').addEventListener('click', async () => {
+    track('invite_copied', S.tripId);
     (await copyText(link)) ? toast('Link copied') : toast('Select the link and copy it', 'err');
   });
   m.el.querySelector('#copyMsg').addEventListener('click', async () => {
+    track('invite_copied', S.tripId);
     (await copyText(msg())) ? toast('Invite message copied') : toast('Copy did not work in this browser', 'err');
   });
   m.el.querySelector('#shareLink').addEventListener('focus', (e) => e.target.select());

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offshoot: plan group trips without losing anyone's ideas</title>
+  <meta name="description" content="Offshoot is one trip plan your whole group can edit. Branch off to try other versions, compare them, vote, and lock in the trip you're actually taking.">
+  <meta property="og:title" content="Offshoot: plan group trips without losing anyone's ideas">
+  <meta property="og:description" content="One shared trip plan for your group. Branch off to try other versions, compare, vote, and lock it in.">
+  <meta name="theme-color" content="#eef3f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 25 H27' stroke='%232F7D5B' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M10 25 C14 25 14 11 19 11 H27' stroke='%23D99A1E' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='5' cy='25' r='3.4' fill='%232F7D5B'/%3E%3Ccircle cx='27' cy='25' r='3.4' fill='%232F7D5B'/%3E%3Ccircle cx='27' cy='11' r='3.4' fill='%23D99A1E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing.css">
+  <script>
+    // Old trip links pointed at the site root. Send them to the app.
+    (function () {
+      var p = new URLSearchParams(location.search);
+      if (p.get('t')) location.replace('app/?t=' + encodeURIComponent(p.get('t')));
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="./" aria-label="Offshoot home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M10 25 C14 25 14 11 19 11 H27" stroke="var(--gold)" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="5" cy="25" r="3.4" fill="currentColor"/><circle cx="27" cy="25" r="3.4" fill="currentColor"/><circle cx="27" cy="11" r="3.4" fill="var(--gold)"/></svg>
+      <span>Offshoot</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#branches">Branches</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="app/" data-track="cta_start" data-where="nav">Start a trip</a>
+  </header>
+
+  <main>
+    <!-- Hero -------------------------------------------------------------->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Plan group trips without losing anyone's ideas.</h1>
+        <p class="lede">Offshoot is one trip plan your whole group can edit. When someone wants to try something different, they branch off instead of erasing yours. Compare the versions, vote, and lock in the trip you're actually taking.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="app/" data-track="cta_start" data-where="hero">Start a trip</a>
+          <a class="btn btn-ghost btn-lg" href="app/?sample=1" data-track="cta_sample" data-where="hero">Open a sample trip</a>
+        </div>
+        <p class="fine">Free in your browser. Your friends just open a link, with no account or download.</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="hero-lines" viewBox="0 0 560 560" preserveAspectRatio="xMidYMid meet">
+          <path class="hl hl-main" d="M10 300 H560"/>
+          <path class="hl hl-blue" d="M430 300 C480 300 470 120 520 120 H560"/>
+          <path class="hl hl-gold" d="M430 300 C480 300 470 470 520 470 H560"/>
+          <circle class="hs" cx="22" cy="300" r="13" style="--c:var(--leaf)"/>
+          <circle class="hs" cx="76" cy="300" r="13" style="--c:var(--leaf)"/>
+        </svg>
+        <div class="phone">
+          <div class="ph-top"><span class="ph-trip">Miami spring break</span><span class="ph-av"><i style="--c:#2f7d5b">J</i><i style="--c:#c94672">M</i><i style="--c:#4f63d2">X</i></span></div>
+          <div class="ph-bar"><span class="ph-pill"><b></b>Main plan</span><span class="ph-btn">Branch off</span></div>
+          <p class="ph-day">Day 1, Fri, Mar 13</p>
+          <div class="ph-track">
+            <div class="ph-stop"><span class="ph-img" style="--t:#dfe9f4">✈</span><div><strong>Miami International Airport</strong><em>Airport, Miami, FL</em><small>Added by Jordan</small></div></div>
+            <div class="ph-leg"><span>Taxi</span>24 min, 12 mi via I-195</div>
+            <div class="ph-stop"><span class="ph-img" style="--t:#f5ead2">S</span><div><strong>South Beach</strong><em>Beach, Miami Beach, FL</em><span class="ph-note">Bring a speaker</span><small>Added by Maya</small></div></div>
+            <div class="ph-leg"><span>Walk</span>9 min, 0.4 mi</div>
+            <div class="ph-stop"><span class="ph-img" style="--t:#f3dde4">J</span><div><strong>Joe's Stone Crab</strong><em>Restaurant, Miami Beach, FL</em><small>Edited by Xander</small></div></div>
+          </div>
+        </div>
+        <div class="float-tag tag-gold"><b></b><span><strong>Key West day</strong>2 votes</span></div>
+        <div class="float-tag tag-blue"><b></b><span><strong>Cheaper hotel</strong>1 stop swapped</span></div>
+      </div>
+    </section>
+
+    <!-- Problem ----------------------------------------------------------->
+    <section class="problem">
+      <div class="chat" aria-label="A typical trip planning group chat">
+        <p class="bubble them"><span>Maya</span>ok what dates are we actually doing</p>
+        <p class="bubble them"><span>Jordan</span>did anyone look at the airbnb i sent</p>
+        <p class="bubble me">scroll up, it's like 200 messages back</p>
+        <p class="bubble them"><span>Sam</span>wait can we do key west instead??</p>
+        <p class="bubble them"><span>Jordan</span>i'm down for whatever</p>
+        <p class="chat-seen">Seen by 6</p>
+      </div>
+      <div class="problem-copy">
+        <h2>Sound familiar?</h2>
+        <p>Group chats are great for talking and terrible at deciding. Ideas get buried under everything else, one or two people end up planning the whole trip, and nobody is sure what the group actually agreed on.</p>
+        <p>Plenty of trips never make it out of the chat. Offshoot gives the plan its own place, so every idea is easy to find and nothing gets lost.</p>
+      </div>
+    </section>
+
+    <!-- How it works ------------------------------------------------------>
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Start a trip and send the link</h3>
+          <p>Drop it in the group chat. Friends type their name and they're in. Add a password if you want to keep it to your group.</p>
+        </li>
+        <li>
+          <h3>Everyone adds stops</h3>
+          <p>Search any place and it shows up as a card with a photo and a short description. Offshoot fills in the time and distance between stops.</p>
+        </li>
+        <li>
+          <h3>Branch off to try something different</h3>
+          <p>Swap one restaurant, take a different route, or redo the whole weekend. The original plan stays exactly how it was.</p>
+        </li>
+        <li>
+          <h3>Compare, vote, and lock it in</h3>
+          <p>See what's different between versions side by side, vote for your favorite, and mark the one you're going with.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Branches ---------------------------------------------------------->
+    <section class="feature" id="branches">
+      <div class="feature-copy">
+        <h2>Branches for big ideas and small ones</h2>
+        <p>Most trip planners give your group one list to fight over. In Offshoot, a branch can be as small as one different restaurant or a different driving route, or as big as a whole different city.</p>
+        <p>Nobody's idea gets deleted to make room for someone else's. You can see exactly what changed in each version, and when the group decides, one becomes the final plan.</p>
+      </div>
+      <ol class="rail-demo" aria-label="Example branches for a Miami trip">
+        <li style="--c:#2f7d5b"><strong>Main plan</strong><span>9 stops, started by Jordan</span></li>
+        <li class="fork" style="--c:#d99a1e"><strong>Key West day</strong><span>Day 2 swapped for a drive down the Keys. 2 votes</span></li>
+        <li class="fork" style="--c:#4f63d2"><strong>Cheaper hotel</strong><span>1 stop swapped. 1 vote</span></li>
+        <li class="fork" style="--c:#c94672"><strong>Fly into Fort Lauderdale</strong><span>1 stop swapped, 1 route changed</span></li>
+      </ol>
+    </section>
+
+    <section class="feature feature-flip">
+      <div class="feature-copy">
+        <h2>Every stop on one map</h2>
+        <p>See where everything is and how you're getting there. Driving and walking routes are drawn right on the map, and train and bus legs link to Google Maps for live times.</p>
+        <p>Pick a different route between two stops, or lay two branches over each other to see which plan makes more sense.</p>
+      </div>
+      <figure class="map-art" aria-hidden="true">
+        <svg viewBox="0 0 520 380">
+          <rect width="520" height="380" rx="22" fill="#e7eee9"/>
+          <path d="M0 250 C120 230 170 300 290 280 S470 220 520 240 V380 H0 Z" fill="#cfe3ea"/>
+          <g stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M40 0 V380"/><path d="M150 0 V250"/><path d="M300 0 C300 120 330 160 340 280"/><path d="M450 0 V230"/>
+            <path d="M0 70 H520"/><path d="M0 160 H520"/>
+          </g>
+          <path d="M70 80 C150 90 170 150 240 160 S330 120 400 110" stroke="#2f7d5b" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M240 160 C270 220 340 210 400 200" stroke="#d99a1e" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="10 10"/>
+          <g class="map-pins">
+            <g transform="translate(70 80)"><circle r="15" fill="#2f7d5b"/><text y="5">1</text></g>
+            <g transform="translate(240 160)"><circle r="15" fill="#2f7d5b"/><text y="5">2</text></g>
+            <g transform="translate(400 110)"><circle r="15" fill="#2f7d5b"/><text y="5">3</text></g>
+            <g transform="translate(400 200)"><circle r="15" fill="#fff" stroke="#d99a1e" stroke-width="4"/><text y="5" fill="#9a6a0c">3</text></g>
+          </g>
+          <g class="map-key">
+            <rect x="20" y="318" width="270" height="44" rx="12" fill="#fff"/>
+            <circle cx="42" cy="340" r="6" fill="#2f7d5b"/><text x="56" y="345">Main plan</text>
+            <circle cx="150" cy="340" r="6" fill="#fff" stroke="#d99a1e" stroke-width="3"/><text x="164" y="345">Key West day</text>
+          </g>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="perks" aria-label="What else you get">
+      <div class="perk"><h3>No account, no download</h3><p>It runs in any phone or laptop browser. People join with just a link and their name.</p></div>
+      <div class="perk"><h3>Only your group gets in</h3><p>Add a trip password and nobody without it can open or change your plan.</p></div>
+      <div class="perk"><h3>Edits show up for everyone</h3><p>Changes appear live on everyone's screen, with the name of whoever made them.</p></div>
+    </section>
+
+    <!-- Try it + signup --------------------------------------------------->
+    <section class="cta-band">
+      <div class="cta-try">
+        <h2>Try it on your next trip</h2>
+        <p>Start a trip in about a minute, or poke around a sample NYC weekend that already has three branches.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="app/" data-track="cta_start" data-where="bottom">Start a trip</a>
+          <a class="btn btn-ghost btn-lg" href="app/?sample=1" data-track="cta_sample" data-where="bottom">Open a sample trip</a>
+        </div>
+      </div>
+      <form class="signup" id="signup" novalidate>
+        <h2>Want Offshoot on your phone?</h2>
+        <p>We're figuring out what to build next. Leave your email and we'll tell you when there's an app, and that's it.</p>
+        <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label class="field"><span>How does your group usually plan trips?</span>
+          <select name="planning">
+            <option value="">Pick one (optional)</option>
+            <option>In a group chat</option>
+            <option>One person plans everything</option>
+            <option>A shared doc or spreadsheet</option>
+            <option>A trip planning app</option>
+            <option>We don't really plan</option>
+          </select>
+        </label>
+        <p class="form-msg" id="signupMsg" role="status"></p>
+        <button class="btn btn-primary btn-block" type="submit">Keep me posted</button>
+      </form>
+    </section>
+
+    <!-- FAQ --------------------------------------------------------------->
+    <section class="faq" id="faq">
+      <h2>Questions</h2>
+      <details><summary>Is it free?</summary><p>Yes. Offshoot is a free prototype right now.</p></details>
+      <details><summary>Does everyone need an account?</summary><p>No. You open the link, type your name, and you're in. If the trip has a password, you'll need that too.</p></details>
+      <details><summary>Can random people mess with our trip?</summary><p>A trip can only be found through its link, and if you set a password, people need that too. Without it there's no way to open or change the plan.</p></details>
+      <details><summary>Where do the photos and descriptions come from?</summary><p>From Wikipedia when a place has a page, which covers most landmarks, parks and well-known spots. For anything else, you can upload your own photo.</p></details>
+      <details><summary>Does it work on phones?</summary><p>Yes. It runs in any phone or laptop browser. There's no app to download yet.</p></details>
+      <details><summary>Does Offshoot book anything?</summary><p>No. Offshoot is for figuring out the plan together. Booking still happens wherever you'd normally book.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand brand-sm" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M10 25 C14 25 14 11 19 11 H27" stroke="var(--gold)" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="5" cy="25" r="3.4" fill="currentColor"/><circle cx="27" cy="25" r="3.4" fill="currentColor"/><circle cx="27" cy="11" r="3.4" fill="var(--gold)"/></svg><span>Offshoot</span></a>
+    <p>A student prototype built at Drexel University for ENTP 209, fall 2026.</p>
+    <p class="fine">Offshoot counts visits and button clicks to learn whether it's useful. There are no ads, and your info is never sold. Maps by OpenStreetMap contributors, place photos from Wikipedia.</p>
+  </footer>
+
+  <script type="module" src="./landing.js"></script>
+</body>
+</html>
