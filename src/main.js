@@ -1316,7 +1316,11 @@ async function makeFinal(id) {
   });
   if (!ok) return;
   await updateSpace(S.key, { finalBranchId: id, finalBy: S.me.name });
-  setBranch(id);
+  S.branchId = id;
+  try {
+    localStorage.setItem(`offshoot:v1:branch:${S.tripId}`, id);
+  } catch {}
+  setTab('plan');
   toast(`${b.name} is the final plan`);
 }
 
