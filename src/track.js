@@ -32,7 +32,26 @@ function refHost() {
   }
 }
 
+// Visiting any page with ?me=1 marks this browser as the team's own, so testing
+// doesn't count toward the market test numbers. ?me=0 undoes it.
+(function markInternal() {
+  try {
+    const v = new URLSearchParams(location.search).get('me');
+    if (v === '1') localStorage.setItem('offshoot:v1:internal', '1');
+    if (v === '0') localStorage.removeItem('offshoot:v1:internal');
+  } catch {}
+})();
+
+export function isInternal() {
+  try {
+    return localStorage.getItem('offshoot:v1:internal') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function track(type, meta = '') {
+  if (isInternal()) return;
   const body = {
     fields: {
       type: str(type),
