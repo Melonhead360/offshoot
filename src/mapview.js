@@ -14,11 +14,9 @@ let drawToken = 0;
 export function ensureMap(el) {
   if (map) return map;
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView([39.95, -75.16], 11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    subdomains: 'abcd',
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   layer = L.layerGroup().addTo(map);
   overlayLayer = L.layerGroup().addTo(map);
@@ -77,8 +75,13 @@ async function drawSequence(group, seq, color, { ghost = false, token, onLeg }) 
   return latlngs;
 }
 
+export function forceFit() {
+  lastFitKey = '';
+}
+
 export async function drawMap({ seq, color, overlaySeq, overlayColor, fitKey }) {
   if (!map) return;
+  map.invalidateSize();
   const token = ++drawToken;
   layer.clearLayers();
   overlayLayer.clearLayers();

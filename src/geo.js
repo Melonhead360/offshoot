@@ -127,6 +127,8 @@ const norm = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+const GENERIC_EXTRA = ['district', 'historic', 'list', 'line', 'history', 'area', 'complex', 'metropolitan', 'county', 'township', 'neighborhood', 'station', 'airport', 'bridge', 'tunnel', 'route'];
+
 function nameScore(name, title) {
   const n = norm(name);
   const t = norm(title.split(',')[0]);
@@ -138,6 +140,9 @@ function nameScore(name, title) {
   let score = hit / nt.length;
   const tExtra = tt.size - hit;
   score -= Math.min(0.3, tExtra * 0.08);
+  // Articles about the area around a place, or lists and lines, are not the place itself.
+  const nset = new Set(nt);
+  for (const w of GENERIC_EXTRA) if (tt.has(w) && !nset.has(w)) score -= 0.25;
   if ((t.includes(n) || n.includes(t)) && Math.min(n.length, t.length) >= 4) score = Math.max(score, 0.8);
   return score;
 }

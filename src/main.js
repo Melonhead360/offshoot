@@ -13,7 +13,7 @@ import {
   searchPlaces, lookupPlaceInfo, getRoute, MODES, modeById, defaultModeFor,
   googlePlaceUrl, googleDirectionsUrl,
 } from './geo.js';
-import { ensureMap, drawMap, refreshSize, getCenter } from './mapview.js';
+import { ensureMap, drawMap, refreshSize, forceFit } from './mapview.js';
 import { seedSample } from './sample.js';
 
 const app = $('#app');
@@ -380,6 +380,7 @@ function renderShell() {
 
 function setTab(tab) {
   if (tab === 'map' && wideQuery.matches) tab = 'plan';
+  if (tab !== S.tab && (tab === 'map' || tab === 'plan')) forceFit();
   S.tab = tab;
   update();
   window.scrollTo({ top: 0 });
